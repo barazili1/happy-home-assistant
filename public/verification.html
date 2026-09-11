@@ -539,6 +539,53 @@
       font-size: 13px;
     }
 
+    .download-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+    }
+    .download-row .platform-side-img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(168, 230, 0, .4);
+      box-shadow: 0 0 12px rgba(168, 230, 0, .25);
+      flex: 0 0 auto;
+    }
+    .download-row .download-platform-btn {
+      margin-top: 0;
+      flex: 1;
+    }
+
+    .register-platform-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a8e600, #7ab800);
+      border: 1px solid rgba(168, 230, 0, .6);
+      color: #05102e;
+      font-weight: 900;
+      font-size: 12px;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+      margin-top: 8px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(168, 230, 0, .25);
+    }
+    .register-platform-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgba(168, 230, 0, .35);
+    }
+    .register-platform-btn i {
+      font-size: 13px;
+    }
+
     /* تنسيق SweetAlert */
     .swal2-popup.mafya-swal {
       border-radius: 20px !important;
@@ -678,8 +725,15 @@
         </ol>
       </div>
 
-      <a href="http://refpa48172.com/L?tag=d_6075340m_178601c_&amp;site=6075340&amp;ad=178601" target="_blank" rel="noopener noreferrer" class="download-platform-btn">
-        <i class="fas fa-download"></i> تحميل المنصه
+      <div class="download-row">
+        <img class="platform-side-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQsfVdmGuDZ7IlvxPquF9JRNND4udNsLfQdKou7Evv0Q&s=10" alt="Azimutbet">
+        <a href="http://refpa48172.com/L?tag=d_6075340m_178601c_&amp;site=6075340&amp;ad=178601" target="_blank" rel="noopener noreferrer" class="download-platform-btn">
+          <i class="fas fa-download"></i> تحميل المنصه
+        </a>
+      </div>
+
+      <a href="http://refpa48172.com/L?tag=d_6075340m_160315c_&amp;site=6075340&amp;ad=160315&amp;r=Registration" target="_blank" rel="noopener noreferrer" class="register-platform-btn">
+        <i class="fas fa-user-plus"></i> التسجيل الان
       </a>
 
       <div class="field">
