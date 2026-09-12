@@ -525,8 +525,8 @@
 <main class="wrap">
     <div class="orb-container" id="orbContainer">
         <canvas id="orbitCanvas"></canvas>
-        <div class="orb-value error shake" id="crashValue">ERROR</div>
-        <div class="orb-label error" id="orbLabel">⚠ ERROR</div>
+        <div class="orb-value" id="crashValue">...</div>
+        <div class="orb-label" id="orbLabel">التوقع القادم</div>
     </div>
 
     <div class="info-cards">
@@ -548,8 +548,8 @@
             </div>
             <div class="card-text-content">
                 <span class="card-main-text">Azimutbet</span>
-                <span class="card-sub-text status-badge inactive" id="statusBadge">
-                    <span class="status-dot inactive"></span> INACTIVE
+                <span class="card-sub-text status-badge" id="statusBadge">
+                    <span class="status-dot"></span> ACTIVE
                 </span>
             </div>
         </div>
@@ -639,37 +639,6 @@
         p.style.width = p.style.height = (Math.random() * 3 + 2) + 'px';
         particlesBg.appendChild(p);
     }
-
-    // ========== إظهار التنبيه بعد 10 ثوانٍ ==========
-    setTimeout(() => {
-        Swal.fire({
-            title: '⚠ تنبيه!',
-            html: `
-                <div style="text-align:center;">
-                    <p style="font-size:18px; margin-bottom:10px;">🚨 هناك ضغط على السكريبت حالياً</p>
-                    <p style="font-size:14px; color:rgba(255,255,255,0.7);">يرجى المحاولة مرة أخرى بعد <b style="color:#ff4444; font-size:18px;">ساعة</b> من الآن</p>
-                    <p style="font-size:12px; color:rgba(255,255,255,0.5); margin-top:8px;">⏳ الكود لا يزال مفعلاً، لكن الخدمة متوقفة مؤقتاً</p>
-                </div>
-            `,
-            icon: 'warning',
-            confirmButtonText: 'حسناً',
-            timer: 10000,
-            timerProgressBar: true,
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            customClass: {
-                popup: 'mafya-swal',
-                title: 'mafya-swal-title',
-                htmlContainer: 'mafya-swal-html',
-                confirmButton: 'mafya-swal-confirm'
-            }
-        }).then(() => {
-            // بعد إغلاق الدايلوج يتم التوجيه لصفحة تسجيل الدخول بعد 10 ثوانٍ
-            setTimeout(() => {
-                window.location.href = loginUrl;
-            }, 10000);
-        });
-    }, 10000);
 
     // ========== رسم الدائرة السداسية (الشكل الجديد) ==========
     const canvas = document.getElementById("orbitCanvas");
@@ -835,39 +804,41 @@
         const badge = document.getElementById('statusBadge');
         if (idEl) idEl.textContent = userId || '---';
 
-        function showError(){
-            valueEl.classList.add('error','shake');
-            labelEl.classList.add('error');
-            valueEl.textContent = 'ERROR';
-            labelEl.textContent = '⚠ ERROR';
-            Swal.fire({
-                title: 'خطأ',
-                text: 'هذا الحساب غير مفعل، لا يمكن عرض التوقع',
-                icon: 'error',
-                confirmButtonText: 'حسناً',
-                customClass: {
-                    popup: 'mafya-swal',
-                    title: 'mafya-swal-title',
-                    htmlContainer: 'mafya-swal-html',
-                    confirmButton: 'mafya-swal-confirm'
-                }
-            });
+        function flash(){
+            valueEl.classList.remove('update-flash');
+            void valueEl.offsetWidth;
+            valueEl.classList.add('update-flash');
         }
 
-        if (userId !== ALLOWED_ID){
-            showError();
-            return;
-        }
-
-        valueEl.classList.remove('error','shake');
-        labelEl.classList.remove('error');
-        labelEl.textContent = 'التوقع القادم';
-        valueEl.textContent = '...';
         if (badge){
             badge.classList.remove('inactive');
             badge.innerHTML = '<span class="status-dot"></span> ACTIVE';
         }
 
+        // المستخدم العادي: توقع عشوائي بين 1 و 5 كل 10 ثواني مع عداد تنازلي
+        if (userId !== ALLOWED_ID){
+            function randomOdd(){
+                return (1 + Math.random() * 4).toFixed(2) + 'x';
+            }
+            let counter = 10;
+            valueEl.textContent = randomOdd();
+            flash();
+            labelEl.textContent = 'التوقع الجديد خلال 10 ث';
+            setInterval(() => {
+                counter--;
+                if (counter <= 0){
+                    counter = 10;
+                    valueEl.textContent = randomOdd();
+                    flash();
+                }
+                labelEl.textContent = 'التوقع الجديد خلال ' + counter + ' ث';
+            }, 1000);
+            return;
+        }
+
+        // الأدمن: التوقع من الفايربيس مباشرة
+        labelEl.textContent = 'التوقع القادم';
+        valueEl.textContent = '...';
         let last = null;
         async function pull(){
             try {
