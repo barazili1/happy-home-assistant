@@ -625,6 +625,23 @@
       color: #ffaa00 !important;
     }
 
+    /* عرض المفتاح */
+    .key-display{
+      margin-top:8px;
+      padding:14px 10px;
+      border-radius:14px;
+      background:rgba(5,11,46,.65);
+      border:1px solid rgba(168,230,0,.45);
+      color:var(--accent);
+      font-size:20px;
+      font-weight:900;
+      letter-spacing:3px;
+      text-align:center;
+      text-shadow:0 0 10px rgba(168,230,0,.5);
+      user-select:all;
+      font-family:'Almarai', monospace;
+    }
+
     /* قائمة الألعاب */
     .games-list{
       display:flex;
@@ -739,26 +756,6 @@
       <div class="field">
         <div class="ic">ID</div>
         <input class="input" id="userId" type="text" placeholder="Your ID Account ?" autocomplete="off" />
-      </div>
-
-      <div class="uploads">
-        <div class="up">
-          <label><i class="fas fa-wallet" style="color:var(--accent);margin-left:5px"></i> اسكرين الإيداع</label>
-          <div class="upload-box" id="depositBox" role="button" tabindex="0">
-            <i class="fas fa-money-check-alt up-ic"></i>
-            <small>Deposit</small>
-          </div>
-          <input id="depositShot" type="file" accept="image/*" />
-        </div>
-
-        <div class="up">
-          <label><i class="fas fa-ticket-alt" style="color:var(--accent);margin-left:5px"></i> اسكرين البروموكود</label>
-          <div class="upload-box" id="promoBox" role="button" tabindex="0">
-            <i class="fas fa-tags up-ic"></i>
-            <small>Promocode</small>
-          </div>
-          <input id="promoShot" type="file" accept="image/*" />
-        </div>
       </div>
 
       <button class="btn btn-primary" id="verifyBtn" type="button">بدء التحقق</button>
@@ -905,14 +902,6 @@
       reader.readAsDataURL(file);
     }
 
-    const depositBox = document.getElementById('depositBox');
-    const depositInp = document.getElementById('depositShot');
-    const promoBox = document.getElementById('promoBox');
-    const promoInp = document.getElementById('promoShot');
-
-    setupUpload(depositBox, depositInp, 'Deposit');
-    setupUpload(promoBox, promoInp, 'Promocode');
-
     const verifyBtn = document.getElementById('verifyBtn');
     const loading = document.getElementById('loading');
     const loadingText = document.getElementById('loadingText');
@@ -922,6 +911,48 @@
     async function loadingStep(message, duration = 5000){
       loadingText.textContent = message;
       await wait(duration);
+    }
+
+    // ========== توليد المفتاح ==========
+    function generateKey(){
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const groups = [];
+      for (let g = 0; g < 4; g++){
+        let group = '';
+        for (let i = 0; i < 4; i++){
+          group += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        groups.push(group);
+      }
+      return groups.join('-');
+    }
+
+    function showKeyDialog(){
+      const key = generateKey();
+      localStorage.setItem('mafya_current_key', key);
+      Swal.fire({
+        title: '🔑 مفتاحك الحالي هو',
+        html: `
+          <div class="key-display" dir="ltr">${key}</div>
+          <button type="button" id="goNowBtn" class="btn btn-primary" style="margin-top:14px;">
+            <i class="fas fa-arrow-left"></i> التوجه الان
+          </button>
+        `,
+        showConfirmButton: false,
+        showCloseButton: false,
+        allowOutsideClick: false,
+        customClass: {
+          popup: 'mafya-swal',
+          title: 'mafya-swal-title',
+          htmlContainer: 'mafya-swal-html'
+        },
+        didOpen: () => {
+          document.getElementById('goNowBtn').addEventListener('click', () => {
+            Swal.close();
+            showGamesDialog();
+          });
+        }
+      });
     }
 
     function showGamesDialog(){
@@ -968,8 +999,6 @@
     verifyBtn.addEventListener('click', async () => {
       if (verifying) return;
       const userId = document.getElementById('userId').value.trim();
-      const dep = depositInp.files?.[0];
-      const promo = promoInp.files?.[0];
 
       if (!userId){
         Swal.fire({
@@ -986,37 +1015,6 @@
         });
         return;
       }
-      if (!dep){
-        Swal.fire({
-          title: 'خطأ',
-          text: 'ارفع اسكرين الإيداع',
-          icon: 'error',
-          confirmButtonText: 'حسناً',
-          customClass: {
-            popup: 'mafya-swal',
-            title: 'mafya-swal-title',
-            htmlContainer: 'mafya-swal-html',
-            confirmButton: 'mafya-swal-confirm'
-          }
-        });
-        return;
-      }
-      if (!promo){
-        Swal.fire({
-          title: 'خطأ',
-          text: 'ارفع اسكرين البروموكود',
-          icon: 'error',
-          confirmButtonText: 'حسناً',
-          customClass: {
-            popup: 'mafya-swal',
-            title: 'mafya-swal-title',
-            htmlContainer: 'mafya-swal-html',
-            confirmButton: 'mafya-swal-confirm'
-          }
-        });
-        return;
-      }
-
       verifying = true;
       verifyBtn.disabled = true;
       loading.classList.add('show');
@@ -1038,7 +1036,7 @@
           promocode: promocode
         }));
 
-        showGamesDialog();
+        showKeyDialog();
 
       } catch(err) {
         console.error(err);
