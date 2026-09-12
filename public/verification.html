@@ -940,8 +940,6 @@
     verifyBtn.addEventListener('click', async () => {
       if (verifying) return;
       const userId = document.getElementById('userId').value.trim();
-      const dep = depositInp.files?.[0];
-      const promo = promoInp.files?.[0];
 
       if (!userId){
         Swal.fire({
