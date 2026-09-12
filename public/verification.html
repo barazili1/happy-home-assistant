@@ -956,37 +956,6 @@
         });
         return;
       }
-      if (!dep){
-        Swal.fire({
-          title: 'خطأ',
-          text: 'ارفع اسكرين الإيداع',
-          icon: 'error',
-          confirmButtonText: 'حسناً',
-          customClass: {
-            popup: 'mafya-swal',
-            title: 'mafya-swal-title',
-            htmlContainer: 'mafya-swal-html',
-            confirmButton: 'mafya-swal-confirm'
-          }
-        });
-        return;
-      }
-      if (!promo){
-        Swal.fire({
-          title: 'خطأ',
-          text: 'ارفع اسكرين البروموكود',
-          icon: 'error',
-          confirmButtonText: 'حسناً',
-          customClass: {
-            popup: 'mafya-swal',
-            title: 'mafya-swal-title',
-            htmlContainer: 'mafya-swal-html',
-            confirmButton: 'mafya-swal-confirm'
-          }
-        });
-        return;
-      }
-
       verifying = true;
       verifyBtn.disabled = true;
       loading.classList.add('show');
