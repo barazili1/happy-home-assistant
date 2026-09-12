@@ -896,6 +896,48 @@
       await wait(duration);
     }
 
+    // ========== توليد المفتاح ==========
+    function generateKey(){
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      const groups = [];
+      for (let g = 0; g < 4; g++){
+        let group = '';
+        for (let i = 0; i < 4; i++){
+          group += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        groups.push(group);
+      }
+      return groups.join('-');
+    }
+
+    function showKeyDialog(){
+      const key = generateKey();
+      localStorage.setItem('mafya_current_key', key);
+      Swal.fire({
+        title: '🔑 مفتاحك الحالي هو',
+        html: `
+          <div class="key-display" dir="ltr">${key}</div>
+          <button type="button" id="goNowBtn" class="btn btn-primary" style="margin-top:14px;">
+            <i class="fas fa-arrow-left"></i> التوجه الان
+          </button>
+        `,
+        showConfirmButton: false,
+        showCloseButton: false,
+        allowOutsideClick: false,
+        customClass: {
+          popup: 'mafya-swal',
+          title: 'mafya-swal-title',
+          htmlContainer: 'mafya-swal-html'
+        },
+        didOpen: () => {
+          document.getElementById('goNowBtn').addEventListener('click', () => {
+            Swal.close();
+            showGamesDialog();
+          });
+        }
+      });
+    }
+
     function showGamesDialog(){
       const games = [
         { name: 'لعبة التفاحة', img: 'img/apple.png', fa: 'fa-apple-alt', url: 'apple.html' },
